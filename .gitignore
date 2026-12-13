@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+data/raw/*
+data/processed/*
+!data/raw/README.md
+!data/processed/README.md
+runs/
+results/checkpoints/*.pt
+results/metrics/*.json
+results/visualizations/*.png
+*.onnx
+.DS_Store
