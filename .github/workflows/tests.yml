@@ -12,7 +12,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install --upgrade pip
-      - run: pip install torch numpy pandas pillow scikit-learn scipy matplotlib pytest pyyaml fastapi python-multipart
+      - run: pip install torch numpy pandas pillow scikit-learn scipy matplotlib pytest pyyaml fastapi python-multipart httpx
       - name: Verify inference API imports
         run: python -c "from src.deployment.api import app; assert app.title == 'AgriGuard Inference API'"
       - run: python -m pytest -q
