@@ -9,7 +9,7 @@
 | [WeedMap](https://projects.asl.ethz.ch/datasets/weedmap-2018/) | Multispectral semantic mapping | Cross-sensor study; 18,746 tiled images reported by official page | ETH record states non-commercial use permitted |
 | [DeepWeeds](https://github.com/AlexOlsen/DeepWeeds) | 9-class classification | Optional separate classification benchmark only | HF mirror lists CC BY 4.0 |
 
-## Label mapping
+**Core four RGB segmentation benchmarks for this project:** PhenoBench, SorghumWeedDataset, EWIS1 and CWF788. WeedMap is a separately labelled multispectral option with non-commercial restrictions; DeepWeeds is a classification-only auxiliary dataset.\n\n## Label mapping
 PhenoBench IDs: 0 background, 1 crop, 2 weed, 3 partial crop, 4 partial weed. Primary run maps 3 and 4 to ignore label 255; run merge (3→crop, 4→weed) as an ablation.
 Sorghum IDs: 0 background, 1 sorghum/crop, 2 grass/weed, 3 broadleaf weed. Merge both weed categories into canonical class 2.
 CWF788: inspect `mask_inspection.json`; the dataset card confirms paired `image`/`mask` columns and preserved train/val/test metadata, but its card does not specify pixel IDs. Use the HF exporter and explicit `harmonize_hf_manifest.py` mapping only after viewing the mask IDs and overlays.
