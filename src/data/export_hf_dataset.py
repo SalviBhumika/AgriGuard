@@ -38,6 +38,8 @@ def export_dataset(dataset_id,out_dir,split='train',image_col=None,mask_col=None
         stem=f'{dataset_id.split("/")[-1]}_{i:05d}'
         image=as_pil(row[image_col]).convert('RGB')
         mask=as_pil(row[mask_col])
+        if image.size != mask.size:
+            raise ValueError(f'Image/mask shape mismatch at row {i}: image={image.size}, mask={mask.size}')
         image_path=img_dir/(stem+'.jpg');mask_path=mask_dir/(stem+'.png')
         image.save(image_path,quality=95);mask.save(mask_path)
         m=np.asarray(mask)
