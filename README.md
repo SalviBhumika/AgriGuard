@@ -82,6 +82,9 @@ python -m src.training.train --train-manifest data/processed/train.csv --val-man
 
 ## Recruiter demo and architecture
 
+Run the [Colab recruiter demo and robustness notebook](https://colab.research.google.com/github/SalviBhumika/AgriGuard/blob/main/notebooks/04_recruiter_demo_and_robustness.ipynb) to generate the PNG/MP4 spraying simulation outputs and an initial synthetic stress-test report from an existing checkpoint.
+
+
 - [Architecture diagram and component responsibilities](docs/architecture.md)
 - [Recruiter demonstration: setup, spraying simulator and video generation](DEMO.md)
 - [Kilter ML Engineer role alignment and evidence gaps](docs/kilter_application_fit.md)
