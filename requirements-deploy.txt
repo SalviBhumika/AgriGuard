@@ -1,0 +1,9 @@
+# CPU-oriented inference service dependencies.
+# Install CPU PyTorch separately in Dockerfile.api; install a matching CUDA build
+# manually when deploying to a CUDA host.
+numpy>=1.26
+Pillow>=10.0
+segmentation-models-pytorch>=0.3.3
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
