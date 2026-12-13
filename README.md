@@ -10,6 +10,7 @@ Reproducible crop–weed perception for agricultural robotics. AgriGuard impleme
 |---|---|---|---|
 | PhenoBench v1.1.0 | RGB semantic segmentation | Primary benchmark | 1,407 train / 772 validation images; semantics 0 background, 1 crop, 2 weed, 3 partial crop, 4 partial weed. Official archive is 7.6 GB. |
 | SorghumWeedDataset_Segmentation | RGB semantic segmentation | Cross-crop transfer | 252 original images; label IDs 0 background, 1 sorghum, 2 grass, 3 broadleaf weed. 5,555 pixel-labelled segments are derived from these original samples; split by original source before patching. |
+| CWF788 | RGB semantic segmentation | Additional small external benchmark (788 images, original split metadata preserved; inspect class IDs before mapping) | MIT |
 | EWIS1 | RGB semantic segmentation | External field/crop validation | 88 manually annotated images from multiple sorghum and maize flights; masks use crop RGB (31,119,180), weed RGB (255,127,14), transparent background. |
 | WeedMap | Multispectral semantic weed mapping | Cross-sensor benchmark (adapter required) | ETH Zurich dataset; record states non-commercial use permitted. Do not assume commercial reuse permission. |
 
@@ -36,6 +37,22 @@ python -m src.evaluation.evaluate --manifest data/processed/val.csv --checkpoint
 ```
 
 Each epoch prints train/validation loss, train/validation pixel accuracy, mIoU, weed IoU/F1/precision/recall, current learning rate, epoch duration, and checkpoint status. Output includes CSV history, loss curve, train/validation accuracy curve, LR plot, validation confusion matrix, JSON metrics and the best checkpoint.
+
+## Export Hugging Face datasets
+
+SorghumWeedDataset:
+```bash
+pip install datasets
+python -m src.data.export_hf_dataset --dataset Project-AgML/sorghum_weed_segmentation --out data/raw/sorghum
+python -m src.data.harmonize_hf_manifest --raw-manifest data/raw/sorghum/raw_manifest.csv --out data/processed/sorghum --crop-ids 1 --weed-ids 2,3 --background-ids 0
+```
+
+CWF788: first export and inspect `data/raw/cwf788/mask_inspection.json`; do not assume which raw ID denotes crop versus weed.
+```bash
+python -m src.data.export_hf_dataset --dataset Project-AgML/CWF788_weed_segmentation --out data/raw/cwf788
+# After inspecting original masks and metadata, substitute the verified raw class IDs:
+python -m src.data.harmonize_hf_manifest --raw-manifest data/raw/cwf788/raw_manifest.csv --out data/processed/cwf788 --crop-ids <verified_crop_id> --weed-ids <verified_weed_id> --background-ids <verified_background_id>
+```
 
 ## Experiments
 
