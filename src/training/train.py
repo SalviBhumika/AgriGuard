@@ -33,7 +33,7 @@ def save_plots(rows,out):
     import matplotlib;matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     df=pd.DataFrame(rows)
-    for key,title,series in [('loss','Loss',['train_loss','val_loss']),('scores','Validation metrics',['val_mean_iou','val_weed_f1']),('lr','Learning rate',['learning_rate'])]:
+    for key,title,series in [('loss','Loss',['train_loss','val_loss']),('accuracy','Pixel accuracy',['train_pixel_accuracy','val_pixel_accuracy']),('scores','Validation metrics',['val_mean_iou','val_weed_f1']),('lr','Learning rate',['learning_rate'])]:
         fig,ax=plt.subplots(figsize=(7,4))
         for s in series:ax.plot(df.epoch,df[s],label=s)
         ax.set(xlabel='Epoch',title=title);ax.grid(alpha=.25);ax.legend();fig.tight_layout();fig.savefig(out/f'{key}.png',dpi=150);plt.close(fig)
