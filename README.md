@@ -16,6 +16,10 @@ Reproducible crop–weed perception for agricultural robotics. AgriGuard impleme
 
 DeepWeeds is an optional 9-class image-classification experiment, not a segmentation benchmark. **Core four segmentation datasets:** PhenoBench, SorghumWeedDataset, EWIS1 and CWF788. WeedMap is optional and restricted; DeepWeeds is classification-only. See [DATASETS.md](DATASETS.md) for source URLs, licences, citations and adapter status.
 
+## One-click Colab Free runner
+
+Open the [AgriGuard Colab GPU notebook](https://colab.research.google.com/github/SalviBhumika/AgriGuard/blob/main/notebooks/00_colab_free_gpu_runner.ipynb). Select Runtime → Change runtime type → GPU if available, mount Drive, and run the notebook cells. It downloads/validates PhenoBench, trains U-Net and saves resumable checkpoints to Drive. The notebook is configured for 384px, batch 4 and 100 total epochs with early stopping. Free-tier GPU access and session lifetime are not guaranteed.
+
 ## Quick start (PhenoBench)
 
 Python 3.10/3.11 recommended. GPU strongly recommended for full 512px training.
