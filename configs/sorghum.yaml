@@ -1,0 +1,7 @@
+dataset: sorghum
+task: semantic_segmentation
+canonical_classes: [background, crop, weed]
+source_label_mapping: {0: 0, 1: 1, 2: 2, 3: 2}
+image_size: 512
+group_column: source_id
+report_zero_shot_before_finetuning: true
