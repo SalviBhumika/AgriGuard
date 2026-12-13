@@ -1,0 +1,24 @@
+# Git metadata and local environments
+.git
+.github
+.venv
+venv
+__pycache__
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# Large datasets, experiments and model artifacts
+data/raw
+data/processed
+runs
+results
+*.pt
+*.pth
+*.onnx
+*.onnx.json
+
+# Notebook and editor state
+.ipynb_checkpoints
+.DS_Store
+.env
