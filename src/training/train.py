@@ -8,6 +8,7 @@ from src.data.transforms import segmentation_transform
 from src.models.build import build_model
 from src.training.losses import combined_loss
 from src.evaluation.metrics import confusion_matrix_np,metrics_from_confusion
+from src.training.experiment_tracking import append_event,write_run_metadata
 
 def seed_all(seed):
     random.seed(seed);np.random.seed(seed);torch.manual_seed(seed)
@@ -98,6 +99,8 @@ def main():
         restore_rng(resume_state.get('rng_state'))
         if history_path.exists():rows=pd.read_csv(history_path).to_dict('records')
         print(f'RESUMING from epoch {start_epoch}; best_val_weed_f1={best:.4f}',flush=True)
+    write_run_metadata(out.parent,config,a.train_manifest,a.val_manifest,device)
+    append_event(out.parent,'run_started',seed=a.seed,resumed=bool(resume_state),start_epoch=start_epoch,target_epochs=a.epochs)
     print(f'START device={device} train={len(tr)} val={len(va)} batch={batch} target_epochs={a.epochs}',flush=True)
     for ep in range(start_epoch,a.epochs+1):
         t=time.time();lt,mt,_=epoch_run(model,tl,opt,device,True,scaler,a.ce_weight,a.dice_weight);lv,mv,cm=epoch_run(model,vl,opt,device,False,scaler,a.ce_weight,a.dice_weight)
@@ -116,9 +119,11 @@ def main():
                'best_val_weed_f1':best,'early_stop_stale':stale,'history':rows,'rng_state':capture_rng(),
                'config':{'architecture':a.architecture,'encoder':a.encoder,'image_size':a.image_size,'seed':a.seed}}
         torch.save(state,last_path)
+        append_event(out.parent,'epoch_completed',epoch=ep,metrics=row,is_best=is_best,early_stop_stale=stale)
         print(f"Epoch {ep:02d}/{a.epochs} | train_loss={lt:.4f} val_loss={lv:.4f} | train_acc={mt['pixel_accuracy']:.4f} val_acc={mv['pixel_accuracy']:.4f} | mIoU={mv['mean_iou']:.4f} weed_IoU={mv['weed_iou']:.4f} weed_F1={mv['weed_f1']:.4f} P={mv['weed_precision']:.4f} R={mv['weed_recall']:.4f} | LR={lr:.2e} | {row['seconds']:.1f}s | best={'yes' if is_best else 'no'}",flush=True)
         if stale>=a.patience:print('Early stopping',flush=True);break
     (out.parent/'summary.json').write_text(json.dumps({'best_val_weed_f1':best,'epochs_completed':rows[-1]['epoch'] if rows else 0,'device':str(device),'best_checkpoint':str(out),'resume_checkpoint':str(last_path)},indent=2))
+    append_event(out.parent,'run_finished',epochs_completed=rows[-1]['epoch'] if rows else 0,best_val_weed_f1=best,device=str(device))
     print(f'FINISHED best weed F1={best:.4f} checkpoint={out}; resume checkpoint={last_path}',flush=True)
 
 if __name__=='__main__':main()
