@@ -150,9 +150,11 @@ These components provide deployment tooling and an edge-inference prototype. The
 
 See [EXPERIMENTS.md](EXPERIMENTS.md), [ABLATION_RUNS.md](ABLATION_RUNS.md), [RESULTS_POLICY.md](RESULTS_POLICY.md), and [paper/](paper/).
 
-## Results policy
+## Recorded baseline and results policy
 
-No genuine agricultural training results are committed yet. Do not fill result tables with target scores or smoke-test values. For publication-quality comparisons, repeat at least three seeds, report mean and standard deviation or confidence intervals, use a locked held-out test split, and never tune on test data.
+The measured [PhenoBench validation baseline](benchmarks/phenobench_val_seed42.json) records the supplied seed-42 U-Net/ResNet34 run: **87.48% mIoU, 68.58% weed IoU, 81.36% weed F1, and 33.04 model-only FPS on a Tesla T4**. These are validation/model-selection results because `best.pt` was selected by validation weed F1; they are not an independent held-out test score. The FPS excludes image loading, preprocessing, camera transfer and actuation. See [benchmark notes](benchmarks/README.md).
+
+Do not fill result tables with target scores or smoke-test values. For publication-quality comparisons, repeat at least three seeds, report mean and standard deviation or confidence intervals, use a locked held-out test split, and never tune on test data. Keep PyTorch, ONNX CPU, ONNX Jetson and end-to-end pipeline measurements as separate benchmark records.
 
 ## Tests
 
