@@ -16,4 +16,4 @@ pytest>=8.0
 PyYAML>=6.0
 onnx>=1.15
 onnxruntime>=1.17
-datasets>=3.0\n
+datasets>=3.0
