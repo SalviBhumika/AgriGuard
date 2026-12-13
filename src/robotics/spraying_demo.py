@@ -20,7 +20,7 @@ CLASS_COLORS = np.asarray(
     dtype=np.uint8,
 )
 ACTION_COLORS = {
-    "no_spray": np.asarray([35, 39, 46], dtype=np.uint8),
+    "no_spray": np.asarray([125, 132, 142], dtype=np.uint8),
     "spray": np.asarray([245, 55, 45], dtype=np.uint8),
     "reinspect": np.asarray([255, 205, 55], dtype=np.uint8),
     "crop_buffer": np.asarray([45, 145, 245], dtype=np.uint8),
