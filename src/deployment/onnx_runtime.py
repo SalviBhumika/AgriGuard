@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import numpy as np
@@ -7,6 +8,25 @@ from PIL import Image
 
 IMAGENET_MEAN = np.asarray([0.485, 0.456, 0.406], dtype=np.float32)
 IMAGENET_STD = np.asarray([0.229, 0.224, 0.225], dtype=np.float32)
+
+
+def resolve_image_size(model_path: str | Path, requested_size: int | None = None) -> int:
+    """Read the export sidecar by default; explicit CLI values take precedence."""
+    if requested_size is not None:
+        if int(requested_size) < 1:
+            raise ValueError("image_size must be a positive integer")
+        return int(requested_size)
+    sidecar = Path(str(model_path) + ".json")
+    if sidecar.is_file():
+        metadata = json.loads(sidecar.read_text(encoding="utf-8"))
+        size = int(metadata["image_size"])
+        if size < 1:
+            raise ValueError(f"Invalid image_size in {sidecar}")
+        return size
+    raise ValueError(
+        "Image size was not provided and ONNX metadata sidecar was not found. "
+        "Pass --image-size explicitly."
+    )
 
 
 def preprocess_image(image_path: str | Path, image_size: int) -> np.ndarray:
