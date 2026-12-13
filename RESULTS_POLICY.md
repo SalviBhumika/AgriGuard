@@ -9,6 +9,7 @@ The trainer must write per-epoch CSV, resolved config JSON, learning curves, LR 
 | PhenoBench | Official validation | | | | | | | |
 | Sorghum | Source-image group test | | | | | | | |
 | EWIS1 | Flight/image group test | | | | | | | |
+| CWF788 | Official source test split | | | | | | | |
 | WeedMap | Flight/orthomosaic | | | | | | | |
 | DeepWeeds classification | Official test | | N/A | N/A | N/A | N/A | N/A |
 
