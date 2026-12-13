@@ -1,0 +1,10 @@
+dataset: ewis1
+task: semantic_segmentation
+mask_colors:
+  crop: [31, 119, 180]
+  weed: [255, 127, 14]
+  transparent: background
+canonical_classes: [background, crop, weed]
+group_column: source_id
+image_size: 512
+report_zero_shot_before_finetuning: true
