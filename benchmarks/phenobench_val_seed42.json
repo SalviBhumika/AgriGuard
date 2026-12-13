@@ -1,0 +1,85 @@
+{
+  "project": "AgriGuard",
+  "dataset": "PhenoBench v1.1.0",
+  "evaluation_split": "validation",
+  "validation_images": 772,
+  "checkpoint_selection": "best.pt selected by validation weed F1; therefore these are validation/model-selection metrics, not independent held-out test results",
+  "model": {
+    "architecture": "U-Net",
+    "encoder": "ResNet34",
+    "encoder_pretraining": "ImageNet",
+    "classes": [
+      "background",
+      "crop",
+      "weed"
+    ],
+    "input_resolution": [
+      512,
+      512
+    ],
+    "seed": 42,
+    "parameters": 24436659
+  },
+  "runtime": {
+    "device": "NVIDIA Tesla T4",
+    "measurement": "model forward-pass inference; batch size 1",
+    "fps": 33.03612973890421,
+    "latency_ms_derived": 30.270480818922984,
+    "excludes": [
+      "image file read",
+      "image resize and normalization",
+      "camera capture and transfer",
+      "robot control and nozzle actuation"
+    ]
+  },
+  "metrics": {
+    "pixel_accuracy": 0.9939403177905792,
+    "mean_iou": 0.8747576098468232,
+    "weed_iou": 0.6857941629374849,
+    "weed_precision": 0.8507868302439243,
+    "weed_recall": 0.7795563417765115,
+    "weed_f1": 0.8136155386165215,
+    "per_class_iou": [
+      0.993914379591297,
+      0.9445642870116878,
+      0.6857941629374849
+    ],
+    "per_class_precision": [
+      0.99629891,
+      0.97596923,
+      0.85078683
+    ],
+    "per_class_recall": [
+      0.99759775,
+      0.96705559,
+      0.77955634
+    ],
+    "per_class_f1": [
+      0.9969479,
+      0.97149196,
+      0.81361554
+    ]
+  },
+  "confusion_matrix_rows_actual_columns_predicted": [
+    [
+      181534449,
+      334406,
+      102736
+    ],
+    [
+      510063,
+      16058545,
+      36999
+    ],
+    [
+      164309,
+      60995,
+      796744
+    ]
+  ],
+  "mask_policy": {
+    "partial_plant_labels": "ignored with label 255",
+    "ignored_pixels_excluded_from_confusion_matrix": true
+  },
+  "provenance_note": "This report transcribes the actual Colab evaluation output and confusion matrix supplied during project work. Re-run the evaluation from the archived checkpoint and manifest to independently reproduce it."
+}
