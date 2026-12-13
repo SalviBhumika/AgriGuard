@@ -72,6 +72,16 @@ Install the lightweight ONNX Runtime environment on the target host:
 pip install -r requirements-edge.txt
 ```
 
+Check output agreement with PyTorch before benchmarking:
+
+```bash
+python -m src.deployment.validate_onnx_parity \
+  --checkpoint /path/to/best.pt \
+  --model runs/agriguard_unet_resnet34_512.onnx \
+  --image sample_field.png \
+  --provider CPUExecutionProvider
+```
+
 Run a segmentation prediction using the CPU execution provider:
 
 ```bash
