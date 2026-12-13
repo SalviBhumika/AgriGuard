@@ -12,9 +12,9 @@ Reproducible crop–weed perception for agricultural robotics. AgriGuard impleme
 | SorghumWeedDataset_Segmentation | RGB semantic segmentation | Cross-crop transfer | 252 original images; label IDs 0 background, 1 sorghum, 2 grass, 3 broadleaf weed. 5,555 pixel-labelled segments are derived from these original samples; split by original source before patching. |
 | CWF788 | RGB semantic segmentation | Additional small external benchmark (788 images, original split metadata preserved; inspect class IDs before mapping) | MIT |
 | EWIS1 | RGB semantic segmentation | External field/crop validation | 88 manually annotated images from multiple sorghum and maize flights; masks use crop RGB (31,119,180), weed RGB (255,127,14), transparent background. |
-| WeedMap | Multispectral semantic weed mapping | Cross-sensor benchmark (adapter required) | ETH Zurich dataset; record states non-commercial use permitted. Do not assume commercial reuse permission. |
+| WeedMap | Multispectral semantic weed mapping | Optional research-only sensor benchmark (not in the core four) | ETH Zurich dataset; non-commercial-use restrictions apply. |
 
-DeepWeeds is an optional 9-class image-classification experiment, not a segmentation benchmark. See [DATASETS.md](DATASETS.md) for source URLs, licences, citations and adapter status.
+DeepWeeds is an optional 9-class image-classification experiment, not a segmentation benchmark. **Core four segmentation datasets:** PhenoBench, SorghumWeedDataset, EWIS1 and CWF788. WeedMap is optional and restricted; DeepWeeds is classification-only. See [DATASETS.md](DATASETS.md) for source URLs, licences, citations and adapter status.
 
 ## Quick start (PhenoBench)
 
@@ -53,6 +53,16 @@ python -m src.data.export_hf_dataset --dataset Project-AgML/CWF788_weed_segmenta
 # After inspecting original masks and metadata, substitute the verified raw class IDs:
 python -m src.data.harmonize_hf_manifest --raw-manifest data/raw/cwf788/raw_manifest.csv --out data/processed/cwf788 --crop-ids <verified_crop_id> --weed-ids <verified_weed_id> --background-ids <verified_background_id>
 ```
+
+## Cross-dataset evaluation
+
+After training on PhenoBench and preparing the three external harmonized manifests, run `python scripts/evaluate_cross_dataset.py --checkpoint runs/phenobench_unet_r34/best.pt --manifests phenobench=data/processed/val.csv sorghum=data/processed/sorghum/test.csv ewis1=data/processed/ewis1/test.csv cwf788=data/processed/cwf788/test.csv --image-size 512`. This applies the same frozen checkpoint to each dataset (zero-shot transfer); it does not fine-tune between evaluations. The script writes a combined CSV plus separate metrics and confusion matrices.
+
+EWIS1 manifest creation: `python -m src.data.build_external_manifest --dataset ewis1 --images-root /path/to/images --masks-root /path/to/masks --out data/processed/ewis1 --test-fraction 0.2`. Exact basename pairing is enforced.
+
+## Multi-seed ablations
+
+Run `python scripts/run_ablations.py --train-manifest data/processed/train.csv --val-manifest data/processed/val.csv --epochs 40 --image-size 512 --batch-size 8 --seeds 42,43,44 --include-deeplab`, then `python scripts/summarize_ablations.py`. For the partial-label merge ablation, build a second PhenoBench manifest with `--partial-policy merge` and pass both `--merged-train-manifest` and `--merged-val-manifest`.
 
 ## Experiments
 
