@@ -1,7 +1,7 @@
 import numpy as np
 from PIL import Image
 
-from src.deployment.onnx_runtime import preprocess_image, run_onnx
+from src.deployment.onnx_runtime import preprocess_image, resolve_image_size, run_onnx
 
 
 def test_preprocess_matches_nchw_imagenet_contract(tmp_path):
@@ -41,3 +41,13 @@ def test_run_onnx_decodes_three_class_logits():
     assert prediction.shape == (1, 4, 4)
     assert np.all(prediction == 2)
     assert probabilities.shape == (1, 3, 4, 4)
+
+
+def test_resolve_image_size_uses_export_sidecar(tmp_path):
+    model_path = tmp_path / "model.onnx"
+    model_path.write_bytes(b"placeholder")
+    sidecar = tmp_path / "model.onnx.json"
+    sidecar.write_text('{"image_size": 512}')
+
+    assert resolve_image_size(model_path) == 512
+    assert resolve_image_size(model_path, 640) == 640
