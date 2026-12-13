@@ -24,3 +24,12 @@ Download the datasets from their official pages, use the manifest scripts, insta
 - Training curves, LR, pixel accuracy plots, metrics and confusion matrix code: PASS (synthetic smoke testing only)
 - Multi-dataset comparison: PARTIAL (datasets and adapters/protocol documented; no empirical table yet)
 - API and robotics prototype: PARTIAL (software implemented; needs checkpoint and hardware integration)
+
+
+## Additional implementation and verification
+The four RGB segmentation benchmarks are PhenoBench, SorghumWeedDataset, EWIS1 and CWF788. CWF788 has 788 image/mask pairs and preserves train/validation/test metadata on the Hub; its mask IDs are not explained in its card, so the code requires explicit ID inspection and mapping before training. WeedMap remains an optional multispectral research dataset with non-commercial-use restrictions; DeepWeeds is classification only.
+
+A synthetic 5-epoch CPU TinyUNet run on 16 generated toy images verified the live training loop and artifact creation. This is a pipeline smoke test only, not a crop–weed result. The local test suite previously passed 9 tests. An earlier GitHub Actions run passed; the expanded workflow including CWF-specific mapping tests is still in progress.
+
+## Environment limitation
+This execution runtime has CPU-only PyTorch and cannot resolve external dataset hosts by DNS. No official dataset archive could be downloaded here. Consequently no genuine PhenoBench/Sorghum/EWIS1/CWF788 accuracy, mIoU, confusion matrix or ablation results are claimed. Run the commands in README in Colab/Kaggle with the real datasets to populate those tables.
