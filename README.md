@@ -20,6 +20,10 @@ DeepWeeds is an optional 9-class image-classification experiment, not a segmenta
 
 Open the [AgriGuard Colab GPU notebook](https://colab.research.google.com/github/SalviBhumika/AgriGuard/blob/main/notebooks/00_colab_free_gpu_runner.ipynb). Select Runtime → Change runtime type → GPU if available, mount Drive, and run the notebook cells. It downloads/validates PhenoBench, trains U-Net and saves resumable checkpoints to Drive. The notebook is configured for 384px, batch 4 and 100 total epochs with early stopping. Free-tier GPU access and session lifetime are not guaranteed.
 
+## Run on your Tesla T4 Colab runtime
+
+Open the [AgriGuard T4 GPU notebook](https://colab.research.google.com/github/SalviBhumika/AgriGuard/blob/main/notebooks/00_colab_t4_gpu_training.ipynb). It checks CUDA, mounts Drive, downloads and checksum-verifies PhenoBench v1.1.0, builds manifests, trains U-Net/ResNet34 for 50 epochs with early stopping, saves checkpoints and plots to Drive, and prints the measured validation metrics. Start at 512×512, batch 4.
+
 ## Quick start (PhenoBench)
 
 Python 3.10/3.11 recommended. GPU strongly recommended for full 512px training.
