@@ -5,18 +5,20 @@
 | [PhenoBench v1.1.0](https://www.phenobench.org/dataset.html) | RGB pixel segmentation | Primary benchmark; official page lists 1,407 train and 772 validation images at 1024² | CC BY-SA 4.0 |
 | [SorghumWeedDataset](https://data.mendeley.com/datasets/y9bmtf4xmr/1) | RGB pixel segmentation | External crop / Indian-field transfer; 252 original images; 5,555 segments are derived annotations | CC BY 4.0 |
 | [EWIS1](https://data.mendeley.com/datasets/6j5pxgf437/1) | RGB pixel segmentation | External maize/sorghum flight validation; 88 manually annotated images | CC BY 4.0 |
+| [CWF788](https://huggingface.co/datasets/Project-AgML/CWF788_weed_segmentation) | RGB pixel segmentation | 788 images, official train/val/test metadata preserved, MIT license | Label IDs must be inspected in raw masks before explicit mapping. |
 | [WeedMap](https://projects.asl.ethz.ch/datasets/weedmap-2018/) | Multispectral semantic mapping | Cross-sensor study; 18,746 tiled images reported by official page | ETH record states non-commercial use permitted |
 | [DeepWeeds](https://github.com/AlexOlsen/DeepWeeds) | 9-class classification | Optional separate classification benchmark only | HF mirror lists CC BY 4.0 |
 
 ## Label mapping
 PhenoBench IDs: 0 background, 1 crop, 2 weed, 3 partial crop, 4 partial weed. Primary run maps 3 and 4 to ignore label 255; run merge (3→crop, 4→weed) as an ablation.
 Sorghum IDs: 0 background, 1 sorghum/crop, 2 grass/weed, 3 broadleaf weed. Merge both weed categories into canonical class 2.
+CWF788: inspect `mask_inspection.json`; the dataset card confirms paired `image`/`mask` columns and preserved train/val/test metadata, but its card does not specify pixel IDs. Use the HF exporter and explicit `harmonize_hf_manifest.py` mapping only after viewing the mask IDs and overlays.
 EWIS1 masks: crop RGB (31,119,180), weed RGB (255,127,14), transparent background. Unknown visible colors must raise an error.
 WeedMap indexed iMap: 0 background, 1 crop, 2 weed, 10000 ignore. Keep its multispectral channels in a separate model configuration.
 DeepWeeds is image classification, not semantic segmentation; never combine its accuracy with segmentation metrics.
 
 ## Licensing
-No raw datasets are committed. Respect attribution and share-alike conditions for PhenoBench. WeedMap's ETH Research Collection record says “In Copyright - Non-Commercial Use Permitted”; do not use it for commercial derivatives without permission. Code license and dataset licenses are independent.
+No raw datasets are committed. Use `src/data/export_hf_dataset.py` for Sorghum and CWF788, then explicitly harmonise the exported masks. Respect attribution and share-alike conditions for PhenoBench. WeedMap's ETH Research Collection record says “In Copyright - Non-Commercial Use Permitted”; do not use it for commercial derivatives without permission. Code license and dataset licenses are independent.
 
 ## References
 Weyler et al., PhenoBench, IEEE TPAMI 46(12), 9583–9594, 2024.
