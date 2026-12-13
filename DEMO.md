@@ -2,6 +2,9 @@
 
 ## What the demo shows
 
+A ready-to-run [Google Colab notebook](https://colab.research.google.com/github/SalviBhumika/AgriGuard/blob/main/notebooks/04_recruiter_demo_and_robustness.ipynb) mounts Drive, updates the repository, generates the image and video artifacts, and runs an initial 20-image robustness stress test.
+
+
 The visual demo runs the trained segmentation checkpoint on a field image, then passes the three-class prediction and pixel probabilities into the crop-protection spraying simulator. It produces four side-by-side views:
 
 1. Original field image.
