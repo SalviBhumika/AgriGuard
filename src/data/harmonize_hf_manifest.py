@@ -16,9 +16,9 @@ def harmonize(raw_manifest,out_dir,crop_ids,weed_ids,background_ids=(0,),ignore_
     for _,row in df.iterrows():
         src=Path(row.raw_mask_path)
         with Image.open(src) as im:raw=np.asarray(im)
+        if raw.ndim!=2:raise ValueError(f'{src} is not a single-channel integer annotation: shape={raw.shape}')
         with Image.open(row.image_path) as im: image_size=im.size
         if image_size != (raw.shape[1], raw.shape[0]): raise ValueError(f'Image/mask shape mismatch: {row.image_path} vs {src}')
-        if raw.ndim!=2:raise ValueError(f'{src} is not a single-channel integer annotation: shape={raw.shape}')
         ids=set(np.unique(raw).astype(int).tolist());known=crop|weed|bg|ign
         if not ids.issubset(known):raise ValueError(f'Unmapped IDs in {src}: {sorted(ids-known)}; inspect mask_inspection.json and pass explicit IDs')
         outmask=np.full(raw.shape,255,dtype=np.uint8)
