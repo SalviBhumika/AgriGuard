@@ -35,7 +35,7 @@ python -m src.training.train --train-manifest data/processed/train.csv --val-man
 python -m src.evaluation.evaluate --manifest data/processed/val.csv --checkpoint runs/phenobench_unet_r34/best.pt --image-size 512
 ```
 
-Each epoch prints train/validation loss, mIoU, weed IoU/F1/precision/recall, current learning rate, epoch duration, and checkpoint status. Output includes CSV history, learning curves, LR plot, validation confusion matrix, JSON metrics and the best checkpoint.
+Each epoch prints train/validation loss, train/validation pixel accuracy, mIoU, weed IoU/F1/precision/recall, current learning rate, epoch duration, and checkpoint status. Output includes CSV history, loss curve, train/validation accuracy curve, LR plot, validation confusion matrix, JSON metrics and the best checkpoint.
 
 ## Experiments
 
