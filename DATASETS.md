@@ -24,5 +24,6 @@ No raw datasets are committed. Use `src/data/export_hf_dataset.py` for Sorghum a
 Weyler et al., PhenoBench, IEEE TPAMI 46(12), 9583–9594, 2024.
 Justina & Thenmozhi, SorghumWeedDataset, Data in Brief 52, 109935, 2024.
 Genze et al., EWIS1, Mendeley Data v1, 2026, DOI 10.17632/6j5pxgf437.1.
+Li et al., Real-time crop recognition in transplanted fields with prominent weed growth: a visual-attention-based approach, IEEE Access 7, 185310–185321, 2019 (CWF788 source citation).
 Sa et al., WeedMap, Remote Sensing 10(9), 1423, 2018.
 Olsen et al., DeepWeeds, Scientific Reports 9, 2058, 2019.
