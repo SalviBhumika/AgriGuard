@@ -84,7 +84,7 @@ def main():
     model=build_model(a.architecture,a.encoder,ew).to(device)
     opt=torch.optim.AdamW(model.parameters(),lr=a.lr,weight_decay=a.weight_decay)
     sched=torch.optim.lr_scheduler.CosineAnnealingLR(opt,a.epochs) if a.scheduler=='cosine' else (torch.optim.lr_scheduler.ReduceLROnPlateau(opt,patience=3,factor=.5) if a.scheduler=='plateau' else None)
-    scaler=torch.amp.GradScaler('cuda',enabled=device.type=='cuda')
+    scaler=torch.cuda.amp.GradScaler(enabled=device.type=='cuda')
     out=Path(a.output);out.parent.mkdir(parents=True,exist_ok=True);last_path=out.parent/'last.pt';history_path=out.parent/'history.csv'
     config=vars(a)|{'device':str(device),'batch_effective':batch}
     (out.parent/'config.json').write_text(json.dumps(config,indent=2))
