@@ -22,7 +22,20 @@ Use `CUDAExecutionProvider` only if the installed Jetson ONNX Runtime build actu
 
 Copy the exported ONNX model, its `.onnx.json` sidecar and a fixed test image to the Jetson. The sidecar contains the expected 512-pixel input and preprocessing contract.
 
-## 3. Run the benchmark
+## 3. Validate the export before measuring
+
+Run the parity check on the Jetson or first on a development host with the same ONNX file:
+
+```bash
+python -m src.deployment.validate_onnx_parity \
+  --checkpoint best.pt --model agriguard_unet_resnet34_512.onnx \
+  --image field_sample.png --provider CPUExecutionProvider \
+  --out-json results/onnx_parity.json
+```
+
+Do not interpret speed results as a valid replacement for the PyTorch model unless the probability and prediction-agreement tolerances pass.
+
+## 4. Run the benchmark
 
 From the AgriGuard repository root:
 
@@ -43,7 +56,7 @@ The script collects:
 - **GPU utilisation:** GR3D_FREQ samples, where available.
 - **Raw evidence:** unmodified `tegrastats.log` and benchmark JSON files.
 
-## 4. Reporting
+## 5. Reporting
 
 Archive `results/jetson/jetson_benchmark_summary.json`, `tegrastats.log`, model SHA-256, ONNX Runtime version/provider, JetPack version, power mode and cooling conditions.
 
