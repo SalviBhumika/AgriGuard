@@ -32,11 +32,11 @@ Download PhenoBench v1.1.0 from the [official dataset page](https://www.phenoben
 
 ```bash
 python -m src.data.build_phenobench_manifest --root /path/to/PhenoBench-v110 --out data/processed --partial-policy ignore
-python -m src.training.train --train-manifest data/processed/train.csv --val-manifest data/processed/val.csv --image-size 512 --batch-size 8 --epochs 40 --patience 8 --lr 1e-4 --architecture unet --encoder resnet34 --scheduler cosine --output runs/phenobench_unet_r34/best.pt
-python -m src.evaluation.evaluate --manifest data/processed/val.csv --checkpoint runs/phenobench_unet_r34/best.pt --image-size 512
+python -m src.training.train --train-manifest data/processed/train.csv --val-manifest data/processed/val.csv --image-size 384 --batch-size 4 --epochs 100 --patience 10 --lr 1e-4 --architecture unet --encoder resnet34 --scheduler cosine --output runs/phenobench_unet_r34/best.pt
+python -m src.evaluation.evaluate --manifest data/processed/val.csv --checkpoint runs/phenobench_unet_r34/best.pt --image-size 384
 ```
 
-Each epoch prints train/validation loss, train/validation pixel accuracy, mIoU, weed IoU/F1/precision/recall, current learning rate, epoch duration, and checkpoint status. Output includes CSV history, loss curve, train/validation accuracy curve, LR plot, validation confusion matrix, JSON metrics and the best checkpoint.
+Each epoch prints train/validation loss, train/validation pixel accuracy, mIoU, weed IoU/F1/precision/recall, current learning rate, epoch duration, and checkpoint status. Output includes CSV history, loss curve, train/validation accuracy curve, LR plot, validation confusion matrix, JSON metrics, the best checkpoint (`best.pt`) and a full resumable training checkpoint (`last.pt`) saved after every completed epoch.
 
 ## Export Hugging Face datasets
 
@@ -63,6 +63,14 @@ EWIS1 manifest creation: `python -m src.data.build_external_manifest --dataset e
 ## Multi-seed ablations
 
 Run `python scripts/run_ablations.py --train-manifest data/processed/train.csv --val-manifest data/processed/val.csv --epochs 40 --image-size 512 --batch-size 8 --seeds 42,43,44 --include-deeplab`, then `python scripts/summarize_ablations.py`. For the partial-label merge ablation, build a second PhenoBench manifest with `--partial-policy merge` and pass both `--merged-train-manifest` and `--merged-val-manifest`.
+
+### Resume after a free Colab runtime ends
+
+The trainer writes `last.pt` after each epoch. Keep the `runs/` folder on Google Drive and restart with the same settings plus:
+```bash
+python -m src.training.train --train-manifest data/processed/train.csv --val-manifest data/processed/val.csv --image-size 384 --batch-size 4 --epochs 100 --patience 10 --lr 1e-4 --architecture unet --encoder resnet34 --scheduler cosine --output runs/phenobench_unet_r34/best.pt --resume runs/phenobench_unet_r34/last.pt
+```
+`--epochs 100` is the total target epoch count, not 100 extra epochs. The resume file restores model, optimizer, scheduler, AMP scaler, best-score/early-stop state, history and RNG state.
 
 ## Experiments
 
