@@ -80,6 +80,54 @@ python -m src.training.train --train-manifest data/processed/train.csv --val-man
 ```
 `--epochs 100` is the total target epoch count, not 100 extra epochs. The resume file restores model, optimizer, scheduler, AMP scaler, best-score/early-stop state, history and RNG state.
 
+## Recruiter demo and architecture
+
+- [Architecture diagram and component responsibilities](docs/architecture.md)
+- [Recruiter demonstration: setup, spraying simulator and video generation](DEMO.md)
+- [Kilter ML Engineer role alignment and evidence gaps](docs/kilter_application_fit.md)
+
+The spraying simulator converts model weed probabilities into a simulated action map using a configurable weed-confidence threshold and crop-protection buffer. It visualises spray, no-spray, crop-buffer and reinspection regions. It is a software simulation only; it is not connected to a robot, nozzle or actuator, and the pixel buffer is not calibrated to physical ground distance.
+
+Generate a single-image visual report:
+
+```bash
+python -m src.robotics.spraying_demo \
+  --image /path/to/field_image.png \
+  --checkpoint /path/to/best.pt \
+  --out results/spraying_demo.png \
+  --json-out results/spraying_demo.json
+```
+
+Generate a deterministic validation-sample video (install `requirements-demo.txt` first):
+
+```bash
+python -m scripts.create_spraying_demo_video \
+  --manifest data/processed/phenobench/val.csv \
+  --checkpoint /path/to/best.pt \
+  --out results/agriguard_spraying_demo.mp4 \
+  --max-frames 12 --fps 2 --seed 42
+```
+
+The video generator produces a demonstration artifact from sampled validation images. It is not an independent test-set benchmark.
+
+## Robustness stress tests
+
+Run deterministic synthetic stress conditions on a fixed, reproducibly sampled subset of the validation manifest:
+
+```bash
+python scripts/evaluate_robustness.py \
+  --manifest data/processed/phenobench/val.csv \
+  --checkpoint /path/to/best.pt \
+  --output-dir results/robustness_seed42 \
+  --max-samples 100 --seed 42
+```
+
+The report measures clean performance and changes under low/high brightness, low contrast, a synthetic diagonal shadow, Gaussian noise, Gaussian blur and an occlusion patch. These are controlled synthetic stress tests—not real weather, field-trial or environmental-robustness results. See [ROBUSTNESS_EXPERIMENTS.md](ROBUSTNESS_EXPERIMENTS.md).
+
+## Jetson Orin Nano Super benchmark procedure
+
+See [JETSON_TESTING.md](JETSON_TESTING.md). The procedure separates ONNX model-only inference from image-to-mask software latency and captures memory/GPU utilisation/power-rail telemetry through `tegrastats`. It requires the physical Jetson device and a Jetson-compatible ONNX Runtime installation. No physical Jetson measurements are claimed until a run report is recorded.
+
 ## API deployment, edge inference and MLOps
 
 AgriGuard includes an inference API, model export and runtime monitoring workflow. See [DEPLOYMENT_AND_MLOPS.md](DEPLOYMENT_AND_MLOPS.md) for complete instructions.
