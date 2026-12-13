@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from src.deployment.onnx_runtime import create_onnx_session, preprocess_image, run_onnx
+from src.deployment.onnx_runtime import create_onnx_session, preprocess_image, resolve_image_size, run_onnx
 
 
 def main() -> None:
@@ -18,7 +18,7 @@ def main() -> None:
     )
     parser.add_argument("--model", required=True)
     parser.add_argument("--image", required=True)
-    parser.add_argument("--image-size", type=int, default=512)
+    parser.add_argument("--image-size", type=int, default=None, help="Defaults to the ONNX export sidecar metadata.")
     parser.add_argument("--provider", default="CPUExecutionProvider")
     parser.add_argument("--threads", type=int, default=0)
     parser.add_argument("--warmup", type=int, default=10)
@@ -29,7 +29,8 @@ def main() -> None:
         parser.error("--runs must be >= 1 and --warmup must be >= 0")
 
     session = create_onnx_session(args.model, args.provider, args.threads)
-    batch = preprocess_image(args.image, args.image_size)
+    image_size = resolve_image_size(args.model, args.image_size)
+    batch = preprocess_image(args.image, image_size)
     for _ in range(args.warmup):
         run_onnx(session, batch)
 
@@ -45,6 +46,7 @@ def main() -> None:
         "model_size_mb": Path(args.model).stat().st_size / (1024.0 * 1024.0),
         "input_image": str(Path(args.image).resolve()),
         "input_shape_nchw": list(batch.shape),
+        "image_size": image_size,
         "provider": args.provider,
         "active_providers": session.get_providers(),
         "threads": args.threads,
