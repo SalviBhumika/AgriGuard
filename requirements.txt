@@ -14,3 +14,5 @@ uvicorn[standard]>=0.27
 python-multipart>=0.0.9
 pytest>=8.0
 PyYAML>=6.0
+onnx>=1.15
+onnxruntime>=1.17
