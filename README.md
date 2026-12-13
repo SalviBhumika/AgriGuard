@@ -80,6 +80,18 @@ python -m src.training.train --train-manifest data/processed/train.csv --val-man
 ```
 `--epochs 100` is the total target epoch count, not 100 extra epochs. The resume file restores model, optimizer, scheduler, AMP scaler, best-score/early-stop state, history and RNG state.
 
+## API deployment, edge inference and MLOps
+
+AgriGuard includes an inference API, model export and runtime monitoring workflow. See [DEPLOYMENT_AND_MLOPS.md](DEPLOYMENT_AND_MLOPS.md) for complete instructions.
+
+- **Inference service:** `src.deployment.api` exposes prediction, liveness/readiness and Prometheus-format metrics endpoints. It validates image uploads and records JSONL inference events.
+- **Container packaging:** build the CPU inference service with `docker build -f Dockerfile.api -t agriguard-api:local .`; mount a trained checkpoint at `/models/best.pt`.
+- **Edge inference prototype:** export a checkpoint with `src.deployment.export_onnx`, then run `src.deployment.onnx_inference` or benchmark it with `src.deployment.benchmark_onnx` using ONNX Runtime.
+- **Experiment provenance:** training runs record `config.json`, `run_metadata.json` (environment, source revision and manifest hashes), `history.csv`, `events.jsonl`, `summary.json`, and resumable checkpoints.
+- **Runtime monitoring:** request/error counts, inference latency and predicted weed-area fraction are available at `/metrics`; per-inference events are written to JSONL.
+
+These components provide deployment tooling and an edge-inference prototype. They do not establish a production service or a physically validated edge deployment. Hardware validation, security controls, operational alerting and end-to-end field testing remain required.
+
 ## Experiments
 
 - Main baseline: U-Net + ImageNet ResNet34.
