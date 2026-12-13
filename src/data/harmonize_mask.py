@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 
 def convert_mask(input_path: Path, output_path: Path, dataset: str, partial_policy: str="ignore"):
-    raw=np.asarray(Image.open(input_path))
+    with Image.open(input_path) as im:\n        raw=np.asarray(im.convert('RGBA') if dataset=='ewis1' else im)
     if dataset=="phenobench":
         if raw.ndim!=2: raise ValueError(f"PhenoBench mask must be indexed grayscale: {raw.shape}")
         ids=set(np.unique(raw).astype(int).tolist())
