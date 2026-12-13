@@ -5,9 +5,10 @@ import json
 import random
 from pathlib import Path
 
+import imageio.v2 as imageio
 import matplotlib
 matplotlib.use("Agg")
-import imageio.v2 as imageio
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
@@ -66,8 +67,8 @@ def main() -> None:
         "device": str(device),
         "frames": [],
         "note": (
-            "Curated sample video from a validation manifest. The spray decision "
-            "is a software simulation; no physical actuator is connected."
+            "Sampled validation video. The spray decision is a software simulation; "
+            "no physical actuator is connected."
         ),
     }
 
@@ -88,7 +89,6 @@ def main() -> None:
             fig.canvas.draw()
             frame = np.asarray(fig.canvas.buffer_rgba(), dtype=np.uint8)[..., :3]
             writer.append_data(frame)
-            import matplotlib.pyplot as plt
             plt.close(fig)
 
             stats["frame_index"] = int(index)
@@ -96,7 +96,6 @@ def main() -> None:
             print(
                 f"Frame {index + 1}/{len(frame_table)}: "
                 f"spray={stats['spray_area_percent']:.2f}% "
-                f"reinspect={stats['reinspection_pixels']} "
                 f"image={image_path.name}",
                 flush=True,
             )
